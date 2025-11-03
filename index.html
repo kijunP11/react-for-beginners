@@ -1,6 +1,48 @@
 <!DOCTYPE html>
 <html>
-    <body></body>
+    <body>
+        <!-- React element들이 들어갈 위치 / Where React elements will be placed -->
+        <div id="root"></div>
+    </body>
+    
+    <!-- React JS - 엔진과 같은 라이브러리. 앱을 인터랙티브하게 만들어줌 -->
+    <!-- React JS - A library like an engine. Makes applications very interactive -->
     <script src="https://unpkg.com/react@17.0.2/umd/react.production.min.js"></script>
+    
+    <!-- React-dom - React element들을 HTML body에 둘 수 있도록 해주는 패키지 -->
+    <!-- React-dom - A package that allows React elements to be placed in HTML body -->
     <script src="https://unpkg.com/react-dom@17.0.2/umd/react-dom.production.min.js"></script>
+    
+    <script>
+        // root div를 찾아서 React element가 들어갈 위치 지정
+        // Find the root div to specify where React elements will be placed
+        const root = document.getElementById("root");
+        
+        // React.createElement() - React import했기 때문에 createElement function을 가진 React object에 접근 가능
+        // React.createElement() - We can access React object with createElement function because we imported React
+        // 
+        // 첫 번째 인자: HTML 태그 이름 (반드시 생성하고자 하는 HTML 태그와 똑같아야 함)
+        // First argument: HTML tag name (must match the HTML tag you want to create)
+        // 
+        // 두 번째 인자: property (id, class, style 등 가능)
+        // Second argument: properties (id, class, style, etc.)
+        // 
+        // 세 번째 인자: 태그 안의 내용
+        // Third argument: content inside the tag
+        const span = React.createElement(
+            "span",  // HTML 태그 이름 / HTML tag name
+            {id:"red-span", style: {color: "red"}},  // property / properties
+            "Hello, I'm a span"  // 내용 / content
+        );
+        
+        // ReactDOM.render() - React element를 가지고 HTML로 만들어 배치 (사용자에게 보여줌)
+        // ReactDOM.render() - Takes React element, converts to HTML and places it (shows to user)
+        // 
+        // 바닐라JS: HTML -> JS 순서
+        // Vanilla JS: HTML -> JS order
+        // 
+        // 리액트: JS -> HTML 순서 (JS가 element 생성하고 React JS가 HTML로 번역)
+        // React: JS -> HTML order (JS creates elements, React JS translates to HTML)
+        ReactDOM.render(span, root);
+    </script>
 </html>
